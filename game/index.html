@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridgewright — a physics sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="toolbar" aria-label="Build toolbar">
+  <h1 class="title">🌉 Bridgewright</h1>
+  <div class="tools" role="toolbar" aria-label="Build tools">
+    <button data-tool="beam" class="tool active" title="Beam (1)">🪵 Beam</button>
+    <button data-tool="plank" class="tool" title="Plank (2)">▬ Plank</button>
+    <button data-tool="rope" class="tool" title="Rope (3)">〰 Rope</button>
+    <button data-tool="ball" class="tool" title="Ball (4)">⚪ Ball</button>
+    <button data-tool="eraser" class="tool" title="Eraser (5)">🧽 Eraser</button>
+  </div>
+  <button id="roll-btn" class="roll">▶ Roll the ball <span class="key">Space</span></button>
+  <button id="clear-btn" class="ghost" title="Clear all parts (C)">Clear</button>
+  <div class="levels" role="group" aria-label="Levels">
+    <button data-level="1">Valley 1</button>
+    <button data-level="2">Valley 2</button>
+    <button data-level="3">Valley 3</button>
+  </div>
+  <button id="mute-btn" class="ghost">🔊 Sound</button>
+</header>
+<main class="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Bridgewright: build a bridge so the steel ball rolls across the valley to the goal flag"></canvas>
+  <div id="banner" class="banner" hidden></div>
+  <div class="hud">
+    <span id="level-name">Level 1</span>
+    <span id="score">Score 0</span>
+    <span id="parts-used">Parts 0/12</span>
+    <span id="tool-help">Beam — drag between two points</span>
+  </div>
+  <p id="hint" class="hint"></p>
+  <p class="keys">Drag to build · 1–5 tools · Space roll · C clear · N next valley · M mute</p>
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
